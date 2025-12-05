@@ -4,7 +4,7 @@ from .models import Todo, Profile
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ["avatar", "bio"]
+        fields = ["avatar", "bio", "theme", "show_email"]
 
 from django.contrib.auth.models import User
 

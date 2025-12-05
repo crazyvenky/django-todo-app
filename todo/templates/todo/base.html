@@ -1,0 +1,14 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{% block title %}Todo App{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+    </head>
+
+    <body class="{% if request.user.is_authenticated %}{{ request.user.profile.theme }}{% endif %}">
+        <div class="app-box">
+            {% block content %}{% endblock %}
+        </div>
+    </body>
+</html>

@@ -1,55 +1,62 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Profile</title>
-</head>
-<body>
 
-<div class="app-box">
-    <h2>User Profile</h2>
+{% extends "todo/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
 
-    <img src="{{ request.user.profile.avatar.url }}" width="120" style="border-radius:50%;">
 
-    <p><strong>Username:</strong> {{ user_obj.username }}</p>
-    <p><strong>Email:</strong> {{ user_obj.email }}</p>
-    <p><strong>Bio:</strong> {{ request.user.profile.bio|default:"No bio added yet." }}</p>
-    <p><strong>Date Joined:</strong> {{ user_obj.date_joined }}</p>
+    <div class="app-box">
+        <h2>User Profile</h2>
 
-    <a href="{% url 'edit_profile' %}">
-        <button>Edit Profile</button>
-    </a>
+        <img src="{{ request.user.profile.avatar.url }}" width="120" style="border-radius:50%;">
+        <a href="{% url 'public_profile' request.user.username %}" target="_blank">
+            <button>View Public Profile</button>
+        </a>
 
-    <h3>Todo Stats</h3>
-    <ul>
-        <li>Total Tasks: {{ total }}</li>
-        <li>Completed Tasks: {{ completed }}</li>
-        <li>Pending Tasks: {{ pending }}</li>
-    </ul>
-    <br>
-    <hr>
 
-    <h3>Account Settings</h3>
+        <p><strong>Username:</strong> {{ user_obj.username }}</p>
+        {% if request.user.profile.show_email %}
+        <p><strong>Email:</strong> {{ user_obj.email }}</p>
+        {% else %}
+        <p><strong>Email:</strong> Hidden</p>
+        {% endif %}
+        <p><strong>Bio:</strong> {{ request.user.profile.bio|default:"No bio added yet." }}</p>
+        <p><strong>Date Joined:</strong> {{ user_obj.date_joined }}</p>
 
-    <a href="{% url 'update_email' %}">
-        <button>Update Email</button>
-    </a>
+        <a href="{% url 'edit_profile' %}">
+            <button>Edit Profile</button>
+        </a>
 
-    <a href="/accounts/password_change/">
-        <button>Change Password</button>
-    </a>
+        <h3>Todo Stats</h3>
+        <ul>
+            <li>Total Tasks: {{ total }}</li>
+            <li>Completed Tasks: {{ completed }}</li>
+            <li>Pending Tasks: {{ pending }}</li>
+        </ul>
+        <br>
+        <hr>
 
-    
-    <br>
+        <h3>Account Settings</h3>
 
-    <a href="{% url 'todo_list' %}">
-        <button>Back to Todos</button>
-    </a>
+        <a href="{% url 'update_email' %}">
+            <button>Update Email</button>
+        </a>
 
-    <a href="/accounts/login/">
-        <button>Logout</button>
-    </a>
+        <a href="/accounts/password_change/">
+            <button>Change Password</button>
+        </a>
 
-</div>
+        
+        <br>
 
-</body>
-</html>
+        <a href="{% url 'todo_list' %}">
+            <button>Back to Todos</button>
+        </a>
+
+        <a href="/accounts/login/">
+            <button>Logout</button>
+        </a>
+
+    </div>
+
+
+{% endblock %}

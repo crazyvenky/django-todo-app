@@ -16,9 +16,16 @@ class Todo(models.Model):
         return self.title
 
 class Profile(models.Model):
+    THEME_CHOICES = [
+        ("dark", "Dark"),
+        ("light", "Light"),
+    ]
+
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     avatar = models.ImageField(upload_to="avatars/", default="avatars/default.png")
     bio = models.TextField(blank=True)
+    theme = models.CharField(max_length=10, choices=THEME_CHOICES, default="dark")
+    show_email = models.BooleanField(default=False)
 
     def __str__(self):
         return self.user.username

@@ -4,6 +4,8 @@ from django.views.generic import ListView
 from django.views.generic.edit import CreateView
 from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy
+from django.contrib.auth.models import User
+
 
 from .models import Todo, Profile
 from .forms import TodoForm, UpdateEmailForm, ProfileForm
@@ -112,3 +114,20 @@ def edit_profile(request):
         form = ProfileForm(instance=profile)
 
     return render(request, "todo/edit_profile.html", {"form": form})
+
+def public_profile_view(request, username):
+    user = get_object_or_404(User, username=username)
+    profile = user.profile
+
+    todos = Todo.objects.filter(user=user)
+    total = todos.count()
+    completed = todos.filter(is_completed=True).count()
+
+    context = {
+        "profile_user": user,
+        "profile": profile,
+        "total": total,
+        "completed": completed,
+    }
+
+    return render(request, "todo/public_profile.html", context)

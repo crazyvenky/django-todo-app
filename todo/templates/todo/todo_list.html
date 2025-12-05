@@ -1,129 +1,73 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Todo App</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+{% extends "todo/base.html" %}
+{% block title %}Todos{% endblock %}
+{% block content %}
 
-</head>
-<div class="app-box">
-    <body>
-        <div>
-            <a href="{% url 'profile' %}">
-                <button>Profile</button>
-            </a>
+<div>
+    <a href="{% url 'profile' %}">
+        <button>Profile</button>
+    </a>
 
-            <strong>{{ request.user.username }}</strong>  |
-            <strong>Date:</strong> <span id="current-date"></span> |
-            <strong>Time:</strong> <span id="current-time"></span>
+    <strong>{{ request.user.username }}</strong> |
+    <strong>Date:</strong> <span id="current-date"></span> |
+    <strong>Time:</strong> <span id="current-time"></span>
 
-            <a href="/accounts/login/">
-                <button>Logout</button>
-            </a>
-        </div>
-
-        <div class="stats-bar">
-            <span>Total: {{ total }}</span>
-            <span>Completed: {{ completed }}</span>
-            <span>Pending: {{ pending }}</span>
-        </div>
-
-        <hr>
-
-        <h1>My Todo List</h1>
-
-        <form method="POST" action="{% url 'todo_add' %}">
-            {% csrf_token %}
-            {{ form.title }}
-            <button type="submit">Add</button>
-        </form>
-
-        <button onclick="toggleDeleteMode()">Delete Mode</button>
-
-        <h3>Pending</h3>
-        <ol>
-            {% for todo in todos %}
-                {% if not todo.is_completed %}
-                <li>
-                    <label class="task-item">
-                        <input 
-                            type="checkbox"
-                            onchange="toggleStrike(this); window.location.href='{% url 'complete_todo' todo.id %}'"
-                        >
-                        <span class="task-title">
-                            {{ todo.title }}
-                        </span>
-                    </label>
-
-                    <span class="delete-btn" style="display:none;">
-                        <a href="{% url 'delete_todo' todo.id %}">❌</a>
-                    </span>
-                </li>
-                {% endif %}
-            {% endfor %}
-        </ol>
-
-        <h3>Completed</h3>
-        <ol class="completed-section">
-            {% for todo in todos %}
-                {% if todo.is_completed %}
-                <li>
-                    <label class="task-item">
-                        <input 
-                            type="checkbox" checked
-                            onchange="toggleStrike(this); window.location.href='{% url 'complete_todo' todo.id %}'"
-                        >
-                        <span class="task-title completed">
-                            {{ todo.title }}
-                        </span>
-                    </label>
-
-                    <span class="delete-btn" style="display:none;">
-                        <a href="{% url 'delete_todo' todo.id %}">❌</a>
-                    </span>
-                </li>
-                {% endif %}
-            {% endfor %}
-        </ol>
-
-        <script>
-            let deleteMode = localStorage.getItem("deleteMode") === "true";
-        
-            function toggleStrike(checkbox){
-                const text = checkbox.closest("label").querySelector(".task-title");
-                text.classList.toggle("completed");
-            }
-
-            function applyDeleteMode(){
-                const buttons = document.querySelectorAll('.delete-btn');
-                buttons.forEach(btn => {
-                    btn.style.display = deleteMode ? 'inline' : 'none';
-                });
-            }
-
-            function toggleDeleteMode() {
-                deleteMode = !deleteMode;
-                localStorage.setItem("deleteMode", deleteMode);
-                applyDeleteMode();
-            }
-
-            document.addEventListener("DOMContentLoaded", applyDeleteMode);
-        </script>
-
-        <script>
-            function updateTime() {
-                const now = new Date();
-
-                const date = now.toLocaleDateString();
-                const time = now.toLocaleTimeString();
-
-                document.getElementById("current-date").textContent = date;
-                document.getElementById("current-time").textContent = time;
-            }
-
-            setInterval(updateTime, 1000);
-            updateTime();
-        </script>
-    </body>
+    <a href="/accounts/logout/">
+        <button>Logout</button>
+    </a>
 </div>
-</html>
+
+<hr>
+
+<form method="POST" action="{% url 'todo_add' %}">
+    {% csrf_token %}
+    {{ form.title }}
+    <button type="submit">Add</button>
+</form>
+
+<div class="stats-bar">
+    <span>Total: {{ total }}</span>
+    <span>Completed: {{ completed }}</span>
+    <span>Pending: {{ pending }}</span>
+</div>
+
+<h3>Pending</h3>
+<ol>
+    {% for todo in todos %}
+        {% if not todo.is_completed %}
+        <li>
+            <label class="task-item">
+                <input type="checkbox"
+                       onchange="toggleStrike(this); window.location.href='{% url 'complete_todo' todo.id %}'">
+                <span class="task-title">{{ todo.title }}</span>
+            </label>
+
+            <span class="delete-btn" style="display:none;">
+                <a href="{% url 'delete_todo' todo.id %}">❌</a>
+            </span>
+        </li>
+        {% endif %}
+    {% endfor %}
+</ol>
+
+<h3>Completed</h3>
+<ol>
+    {% for todo in todos %}
+        {% if todo.is_completed %}
+        <li>
+            <label class="task-item">
+                <input type="checkbox" checked
+                       onchange="toggleStrike(this); window.location.href='{% url 'complete_todo' todo.id %}'">
+                <span class="task-title completed">{{ todo.title }}</span>
+            </label>
+
+            <span class="delete-btn" style="display:none;">
+                <a href="{% url 'delete_todo' todo.id %}">❌</a>
+            </span>
+        </li>
+        {% endif %}
+    {% endfor %}
+</ol>
+
+<button onclick="toggleDeleteMode()">Delete Mode</button>
+
+{% endblock %}

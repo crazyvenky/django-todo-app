@@ -136,3 +136,13 @@ h3 {
     padding-bottom: 4px;
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
+
+body.dark {
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+body.light {
+    background: #f8fafc;
+    color: #020617;
+}

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ profile_user.username }}</title>
+    <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+
+<body class="{{ profile.theme }}">
+    <div class="app-box">
+
+        <h2>{{ profile_user.username }}</h2>
+
+        <img src="{{ profile.avatar.url }}" width="120" style="border-radius:50%;">
+
+        <p><strong>Bio:</strong> {{ profile.bio|default:"No bio added." }}</p>
+
+        {% if profile.show_email %}
+            <p><strong>Email:</strong> {{ profile_user.email }}</p>
+        {% endif %}
+
+        <hr>
+
+        <ul>
+            <li>Total Todos: {{ total }}</li>
+            <li>Completed Todos: {{ completed }}</li>
+        </ul>
+
+        <a href="{% url 'todo_list' %}">
+            <button>Back</button>
+        </a>
+
+    </div>
+</body>
+</html>
