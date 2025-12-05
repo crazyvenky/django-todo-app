@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+<div class="app-box">
+
+    <h2>User Profile</h2>
+
+    <p><strong>Username:</strong> {{ user_obj.username }}</p>
+    <p><strong>Email:</strong> {{ user_obj.email }}</p>
+    <p><strong>Date Joined:</strong> {{ user_obj.date_joined }}</p>
+
+    <hr>
+
+    <h3>Todo Stats</h3>
+    <ul>
+        <li>Total Tasks: {{ total }}</li>
+        <li>Completed Tasks: {{ completed }}</li>
+        <li>Pending Tasks: {{ pending }}</li>
+    </ul>
+    <br>
+    <hr>
+
+    <h3>Account Settings</h3>
+
+    <a href="{% url 'update_email' %}">
+        <button>Update Email</button>
+    </a>
+
+    <a href="/accounts/password_change/">
+        <button>Change Password</button>
+    </a>
+
+    
+    <br>
+
+    <a href="{% url 'todo_list' %}">
+        <button>Back to Todos</button>
+    </a>
+
+    <a href="/accounts/login/">
+        <button>Logout</button>
+    </a>
+
+</div>
+
+</body>
+</html>
