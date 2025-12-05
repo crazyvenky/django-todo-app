@@ -8,4 +8,6 @@ urlpatterns = [
     path('delete/<int:todo_id>/', views.delete_todo, name="delete_todo"),
     path('profile/', views.profile_view, name='profile'),
     path("update-email/", views.update_email, name="update_email"),
+    path("edit-profile/", views.edit_profile, name="edit_profile"),
+
 ]

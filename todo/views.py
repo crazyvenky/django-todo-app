@@ -5,8 +5,8 @@ from django.views.generic.edit import CreateView
 from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy
 
-from .models import Todo
-from .forms import TodoForm, UpdateEmailForm
+from .models import Todo, Profile
+from .forms import TodoForm, UpdateEmailForm, ProfileForm
 
 @login_required
 def update_email(request):
@@ -97,3 +97,18 @@ def delete_todo(request, todo_id):
     todo = get_object_or_404(Todo, id=todo_id, user=request.user)
     todo.delete()
     return redirect('todo_list')
+
+
+@login_required
+def edit_profile(request):
+    profile, created = Profile.objects.get_or_create(user=request.user)
+
+    if request.method == "POST":
+        form = ProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect("profile")
+    else:
+        form = ProfileForm(instance=profile)
+
+    return render(request, "todo/edit_profile.html", {"form": form})

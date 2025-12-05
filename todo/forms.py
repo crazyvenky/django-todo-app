@@ -1,5 +1,11 @@
 from django import forms
-from .models import Todo
+from .models import Todo, Profile
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ["avatar", "bio"]
+
 from django.contrib.auth.models import User
 
 class ProfileUpdateForm(forms.ModelForm):
