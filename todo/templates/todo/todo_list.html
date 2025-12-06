@@ -36,8 +36,12 @@
         {% if not todo.is_completed %}
         <li>
             <label class="task-item">
-                <input type="checkbox"
-                       onchange="toggleStrike(this); window.location.href='{% url 'complete_todo' todo.id %}'">
+                <input 
+                        type="checkbox"
+                        {% if todo.is_completed %}checked{% endif %}
+                        onclick="location.href='{% url 'complete_todo' todo.id %}'"
+                    >
+
                 <span class="task-title">{{ todo.title }}</span>
             </label>
 
@@ -55,8 +59,12 @@
         {% if todo.is_completed %}
         <li>
             <label class="task-item">
-                <input type="checkbox" checked
-                       onchange="toggleStrike(this); window.location.href='{% url 'complete_todo' todo.id %}'">
+               <input 
+                    type="checkbox"
+                    {% if todo.is_completed %}checked{% endif %}
+                    onclick="location.href='{% url 'complete_todo' todo.id %}'"
+                >
+
                 <span class="task-title completed">{{ todo.title }}</span>
             </label>
 

@@ -5,6 +5,7 @@ from django.views.generic.edit import CreateView
 from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy
 from django.contrib.auth.models import User
+from django.utils import timezone
 
 
 from .models import Todo, Profile
@@ -87,11 +88,20 @@ class TodoCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
+
 def complete_todo(request, todo_id):
     todo = get_object_or_404(Todo, id=todo_id, user=request.user)
-    todo.is_completed = not todo.is_completed   # ✅ TOGGLE
+
+    todo.is_completed = not todo.is_completed
+
+    if todo.is_completed:
+        todo.completed_at = timezone.now()
+    else:
+        todo.completed_at = None
+
     todo.save()
     return redirect('todo_list')
+
 
 
 
